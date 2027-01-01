@@ -1,0 +1,25 @@
+{
+  "best_score": 12086,
+  "last_score": 12086,
+  "kind": "heli",
+  "plane": 3,
+  "heli": 5,
+  "difficulty": 1,
+  "total_score": 50686,
+  "runs": 20,
+  "bosses": 26,
+  "map_best": {
+    "ТИХИЙ ОКЕАН": 1685,
+    "САХАРА": 2044,
+    "АЛЬПЫ": 2558,
+    "МЕГАПОЛИС": 2591,
+    "АРКТИКА": 1275,
+    "ОРБИТА": 749
+  },
+  "weapon": 3,
+  "missile": 0,
+  "launch_mode": 0,
+  "music": true,
+  "sfx": true,
+  "fullscreen": true
+}

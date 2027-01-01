@@ -1,0 +1,666 @@
+СТРУКТУРА ПРОЕКТА (автогенерировано 2026-12-31)
+Файлы: jet.py (основная игра), takeoff.py, atmosphere.py,
+        gpu_particles.py, audio_engine.py, scenery.py, side_view.py, cinematic.py
+
+=== jet.py ===
+95: BASE_DIR =
+96: SAVE_FILE =
+99: FPS =
+100: MAX_LIVES =
+103: BOSS_START_SCORE =
+104: BOSS_RESPAWN_GAP =
+107: def boss_gap_for(
+113: WATER_LINE =
+114: TAU =
+119: MISSILE_SCANCODES =
+122: def is_missile_event(
+133: AUDIO =
+136: def create_display(
+161: def set_fullscreen(
+169: THEMES =
+300: PLANES =
+482: MISSILES =
+606: def missile_for(
+614: VEHICLES =
+617: def vehicles_for(
+622: def vehicle_for(
+626: def build_vehicle_surface(
+635: WEAPONS =
+779: def weapon_for(
+783: BOSS_KINDS =
+930: BOSS_ORDER =
+933: def boss_kind_for_map(
+945: DIFFICULTY_NAMES =
+952: def load_save(
+1002: def write_save(
+1014: _fonts =
+1017: def get_font(
+1037: def text_surf(
+1041: def draw_text(
+1050: def with_alpha(
+1064: def clamp(
+1068: def mix_color(
+1077: def lighten(
+1081: def darken(
+1085: _glow_cache =
+1088: def glow_surface(
+1102: def draw_glow(
+1111: _soft_cache =
+1114: def draw_soft(
+1140: def prewarm_explosion_fx(
+1155: def draw_panel(
+1164: def draw_engine_flame(
+1188: SCENE_NOUNS =
+1211: SECTOR_CALLSIGNS =
+1218: THEME_MOODS =
+1241: SPACE_MOODS =
+1252: _generated_themes =
+1253: _theme_name_accents =
+1256: def _roman(
+1272: def build_generated_theme(
+1331: def get_theme(
+1346: def _trim_generated_cache(
+1356: BOSS_VARIANT_ACCENTS =
+1360: BOSS_VARIANT_PATTERNS =
+1361: BOSS_PATTERN_STYLE =
+1369: BOSS_PATTERN_TITLE =
+1379: def get_boss_config(
+1417: _sky_cache =
+1418: _star_cache =
+1419: _haze_cache =
+1422: def _scene_ocean(
+1471: def _scene_desert(
+1508: def _scene_mountains(
+1554: def _scene_city(
+1590: def _scene_arctic(
+1634: def _scene_orbit(
+1671: def _scene_winter(
+1746: def _scene_moon(
+1806: def _scene_mars(
+1866: def _scene_nebula(
+1915: def build_sky(
+1973: def get_atmo_haze(
+1985: _scene_cache =
+1988: def build_scene(
+2039: _weather_cache =
+2042: def build_weather_layer(
+2107: _menu_bg_cache =
+2110: def build_menu_background(
+2145: _vignette_cache =
+2148: def get_vignette(
+2163: _space_star_layer =
+2164: _atmo_gradient =
+2165: _earth_limb =
+2168: def get_space_star_layer(
+2192: def get_atmo_gradient(
+2205: def get_earth_limb(
+2234: def _star_shape(
+2243: _PLANE_ART_W =
+2244: _PLANE_ART_H =
+2245: _PLANE_SS =
+2248: def _build_plane_surface_legacy(
+2732: _PLANE_STATIONS =
+2739: _PLANE_LAYOUTS =
+2938: def build_plane_surface(
+3261: def build_enemy_plane_surface(
+3308: def build_space_bomber_surface(
+3413: def build_missile_surface(
+3433: _rocket_cache =
+3436: def build_rocket_surface(
+3464: def build_boss_surface(
+4212: _drop_icons =
+4213: DROP_COLORS =
+4223: DROP_LABELS =
+4235: def get_drop_icon(
+4326: _cloud_base =
+4329: def get_cloud_base(
+4341: def load_image(
+4356: class Cloud:
+    4357: def __init__(
+    4381: def update(
+    4387: def draw(
+4395: SPARK_COLORS =
+4404: class Particle:
+    4408: def __init__(
+    4425: def dead(
+    4428: def update(
+    4438: def draw(
+4495: class Shockwave:
+    4499: def __init__(
+    4511: def dead(
+    4514: def update(
+    4517: def draw(
+4543: class Explosion:
+    4546: def __init__(
+    4554: def dead(
+    4557: def update(
+    4560: def draw(
+4587: class FloatingText:
+    4590: def __init__(
+    4599: def dead(
+    4602: def update(
+    4606: def draw(
+4620: class Player:
+    4621: def __init__(
+    4635: def hitbox(
+    4638: def local_point(
+    4646: def update(
+    4676: def draw(
+4741: class Wingman:
+    4744: def __init__(
+    4758: def upgrade(
+    4763: def hit(
+    4772: def update(
+    4798: def draw(
+4820: class Bullet:
+    4821: def __init__(
+    4851: def update(
+    4867: def draw(
+4918: class EnemyShot:
+    4919: def __init__(
+    4936: def update(
+    4982: def draw(
+5045: class HomingMissile:
+    5051: def __init__(
+    5071: def vx(
+    5075: def vy(
+    5078: def hit(
+    5082: def _launch_burst(
+    5101: def update(
+    5159: def draw(
+5185: class PlayerMissile:
+    5193: def __init__(
+    5232: def _target_alive(
+    5241: def _acquire_target(
+    5268: def update(
+    5324: def _split_cluster(
+    5354: def _update_homing_style(
+    5415: def _update_torpedo(
+    5504: def draw(
+5596: _missile_base =
+5597: _enemy_plane_base =
+5604: _ENEMY_ART =
+5607: def threat_skill(
+5612: def enemy_side_art(
+5630: def enemy_rotated(
+5642: def draw_jet_flame(
+5663: class Missile:
+    5669: def __init__(
+    5686: def _image(
+    5695: def update(
+    5737: def draw(
+5747: class Fighter:
+    5975: def __init__(
+    6043: def hit(
+    6048: def facing_left(
+    6051: def pitch(
+    6056: def _heading_from_pitch(
+    6059: def _sprite(
+    6066: def nose_point(
+    6071: def nozzle_point(
+    6079: def _track_player(
+    6090: def _threatened(
+    6101: def update(
+    6267: def _volley(
+    6285: def draw(
+6320: class SpaceBomber:
+    6326: def __init__(
+    6349: def hit(
+    6356: def update(
+    6404: def draw(
+6438: _asteroid_cache =
+6441: def build_asteroid_surface(
+6481: class Asteroid:
+    6484: def __init__(
+    6499: def hit(
+    6505: def update(
+    6524: def draw(
+6532: def build_kamikaze_surface(
+6557: def build_shield_drone_surface(
+6582: def build_boss_mine_surface(
+6600: class Kamikaze:
+    6605: def __init__(
+    6623: def _image(
+    6626: def hit(
+    6633: def on_death(
+    6642: def update(
+    6667: def draw(
+6692: class ShieldDrone:
+    6697: def __init__(
+    6717: def hit(
+    6730: def update(
+    6756: def draw(
+6799: class StealthFighter:
+    6811: def __init__(
+    6857: def hit(
+    6869: def _set_visible(
+    6903: def update(
+    6949: def draw(
+7001: class ShrinkingFighter:
+    7013: def __init__(
+    7056: def _set_state(
+    7122: def hit(
+    7129: def update(
+    7191: def draw(
+7254: class BossMine:
+    7259: def __init__(
+    7275: def hit(
+    7282: def burst(
+    7291: def on_death(
+    7294: def update(
+    7308: def draw(
+7321: _solid_masks =
+7324: def _solid_mask(
+7335: BOSS_STYLE =
+7339: BOSS_HEAVY =
+7340: BOSS_SKIN =
+7366: _boss_art_cache =
+7369: def build_boss_side(
+7401: class Boss:
+    7402: def __init__(
+    7460: def dead(
+    7463: def set_phase(
+    7470: def hit(
+    7474: def collides_rect(
+    7483: def _frame(
+    7497: def local(
+    7506: def _pick_waypoint(
+    7526: def update(
+    7605: def draw(
+7690: SHIP_Y =
+7691: _SHIP_KEYS =
+7692: _SHIP_CACHE =
+7694: _SHIP_VARIANTS =
+7722: def _ship_art(
+7834: class EnemyShip:
+    7842: def __init__(
+    7882: def hit(
+    7893: def _start_wreck(
+    7902: def _update_wreck(
+    7920: def _fire_gun(
+    7943: def _fire_missile(
+    7961: def update(
+    8034: def draw(
+8091: class Drop:
+    8092: def __init__(
+    8109: def color(
+    8112: def update(
+    8120: def draw(
+8142: class Game:
+    8143: def __init__(
+    8173: def reset(
+    8272: def theme_index(
+    8275: def player_alive(
+    8278: def add_particle(
+    8290: def track_frame_cost(
+    8302: def add_shake(
+    8307: def set_flash(
+    8311: def add_score(
+    8316: def register_kill(
+    8345: def spawn_enemy_shot(
+    8363: def enemy_cap(
+    8366: def spawn_enemy(
+    8428: def spawn_wingmen(
+    8442: def place_enemy(
+    8448: def spawn_drop(
+    8451: def record_map_progress(
+    8458: def commit_run_stats(
+    8477: def spawn_cloud(
+    8483: def enemy_interval(
+    8492: def spawn_explosion(
+    8634: def spawn_shield_burst(
+    8653: def start_boss_warning(
+    8668: def current_boss_level(
+    8671: def boss_tier_name(
+    8681: def spawn_boss(
+    8696: def launch_boss_missiles(
+    8727: def drop_boss_bombs(
+    8741: def boss_attack(
+    9028: def enter_phase_two(
+    9045: def defeat_boss(
+    9080: def advance_map(
+    9121: def player_hit(
+    9159: def player_die(
+    9185: def collect_drop(
+    9245: def bomb_strike(
+    9289: def shoot(
+    9358: def _missile_targets(
+    9376: def _missile_feedback(
+    9388: def fire_player_missiles(
+    9538: def update_player_trail(
+    9588: def draw_weather(
+    9612: def update_altitude(
+    9663: def draw_atmosphere(
+    9700: def draw_scene(
+    9710: def update(
+    9851: def update_effects(
+    9893: def damage_enemy(
+    9913: def splash_damage(
+    9944: def handle_collisions(
+    10237: def update_speed_streaks(
+    10248: def draw_speed_streaks(
+    10264: def draw_sun_flare(
+    10285: def ambient_weights(
+    10315: def draw(
+    10443: def draw_meter(
+    10457: def draw_hud(
+    10717: def draw_boss_warning(
+    10755: def draw_victory(
+    10770: def draw_game_over(
+    10791: def draw_pause(
+    10804: def toggle_fullscreen(
+    10812: def cycle_weapon(
+    10825: def cycle_missile(
+    10839: def run(
+10947: _MENU_KEEP =
+10950: def _wrap_text(
+10965: class MainMenu:
+    10970: def __init__(
+    11097: def current_index(
+    11100: def set_index(
+    11103: def current_spec(
+    11106: def save_settings(
+    11123: def click(
+    11127: def toggle_music(
+    11138: def toggle_sfx(
+    11148: def toggle_fullscreen(
+    11154: def toggle_gpu(
+    11159: def toggle_shake(
+    11164: def _set_slider(
+    11180: def cycle_vehicle(
+    11185: def cycle_weapon(
+    11189: def cycle_missile(
+    11193: def cycle_launch(
+    11197: def set_difficulty(
+    11207: def _button(
+    11230: def _arrow(
+    11242: def _pill(
+    11260: def _toggle_row(
+    11278: def _meter(
+    11294: def _preview(
+    11303: def _interactive_rects(
+    11334: def _header(
+    11354: def _footer(
+    11362: def draw_main(
+    11531: def draw_select(
+    11545: def draw_hangar(
+    11637: def draw_mission(
+    11766: def _slider_row(
+    11787: def draw_settings(
+    11891: def draw_stats(
+    11950: def draw(
+    11969: def _quit(
+    11975: def _start(
+    11989: def _main_action(
+    12007: def _handle_key(
+    12101: def _handle_click(
+    12206: def run(
+12254: def main(
+
+=== takeoff.py ===
+18: TAU =
+24: def _font(
+46: def _text(
+57: def _clamp(
+61: def _lerp(
+65: def _ease(
+70: def _mix(
+77: _GLOW_CACHE =
+80: def _glow(
+96: def _vgrad(
+107: class TakeoffSequence:
+    112: def __init__(
+    149: def _make_clouds(
+    176: def _rotated_jet(
+    188: def run(
+    216: def _play_music(
+    224: def _cue_sounds(
+    244: def draw_frame(
+    268: def _draw_hangar(
+    416: def _draw_carrier(
+    534: def _draw_airborne(
+    615: def _draw_hud(
+    669: def _draw_flame(
+694: __all__ =
+
+=== atmosphere.py ===
+21: SPACE_SCENES =
+24: R_PLANET =
+25: R_ATMO =
+26: H_RAYLEIGH =
+27: H_MIE =
+28: BETA_R =
+29: BETA_M_BASE =
+30: SUN_INTENSITY =
+31: MIE_G =
+32: TWO_PI =
+35: REF_WIDTH =
+36: WIDTH_MID =
+40: SCENE_TURBIDITY =
+49: SCENE_PALETTE_MIX =
+58: SCENE_SUN_ELEV =
+69: def has_atmosphere(
+74: def _clamp(
+78: def _mix3(
+84: def _rayleigh_phase(
+88: def _mie_phase(
+93: def _integrate_ray(
+163: def _tone(
+171: def _scene_params(
+187: def horizon_color(
+206: def compute_sky_surface(
+294: def horizon_haze_surface(
+
+=== gpu_particles.py ===
+27: MAX_PARTICLES =
+28: AMBIENT_INSTANCES =
+34: _QUAD_VS =
+60: _PARTICLE_FS =
+186: _AMBIENT_VS =
+257: _AMBIENT_FS =
+293: def _make_ambient_seeds(
+310: def _clamp01(
+314: def _lighten(
+322: class _GLRenderer:
+    325: def __init__(
+    341: def _init_context(
+    353: def _init_resources(
+    397: def _locations(
+    415: def _pack(
+    488: def draw(
+    536: def release(
+552: class _SoftRenderer:
+    557: def __init__(
+    568: def _rad_bucket(
+    574: def _base(
+    599: def _scaled(
+    615: def _blit(
+    626: def draw(
+    669: def _draw_debris(
+    684: def _draw_spark(
+    701: def _draw_ambient(
+    755: def _blit_ice(
+794: class ParticleRenderer:
+    797: def __init__(
+    815: def uses_gpu(
+    819: def name(
+    826: def draw(
+    843: def release(
+850: _singleton =
+853: def get_particle_renderer(
+864: def release_particle_renderer(
+
+=== audio_engine.py ===
+19: SR =
+20: TAU =
+21: CACHE_VERSION =
+22: AUDIO_DIR =
+25: MUSIC_VOLUME =
+26: SFX_VOLUME =
+33: def _clamp(
+37: def _env(
+47: def _tone(
+97: def _kick(
+112: def _snare(
+128: def _hat(
+142: def _noise(
+162: class _Buffer:
+    163: def __init__(
+    167: def add(
+179: def _echo(
+192: def _write_wav(
+204: def _build_menu_music(
+252: def _build_combat_music(
+313: def _build_launch_music(
+363: def _sfx_shot(
+391: def _sfx_explosion(
+418: def _sfx_missile(
+435: def _sfx_hit(
+448: def _sfx_pickup(
+458: def _sfx_shield(
+474: def _sfx_warning(
+485: def _sfx_click(
+490: def _sfx_door(
+508: def _sfx_catapult(
+526: def _sfx_engine_start(
+544: def _sfx_whoosh(
+549: def _sfx_gameover(
+557: def _sfx_victory(
+566: def _sfx_bomb(
+573: def _sfx_no_ammo(
+578: def _sfx_enemy_shot(
+583: SFX_BUILDERS =
+607: MUSIC_BUILDERS =
+614: def _asset_path(
+618: def ensure_assets(
+645: def cache_ready(
+663: class AudioEngine:
+    664: def __init__(
+    711: def play_music(
+    727: def stop_music(
+    738: def set_music_enabled(
+    748: def toggle_music(
+    752: def set_sfx_enabled(
+    755: def set_music_volume(
+    763: def set_sfx_volume(
+    766: def toggle_sfx(
+    772: def play(
+    795: def stop_all_sfx(
+
+=== scenery.py ===
+23: P =
+24: TAU =
+31: def clamp(
+35: def mix(
+40: def light(
+44: def dark(
+48: def hash01(
+59: class Periodic:
+    62: def __init__(
+    65: def __call__(
+69: def clip_to(
+76: def vgrad(
+83: def wrap_draw(
+92: def sx(
+97: _puffs =
+100: def puff(
+113: def draw_puff(
+121: class Strip:
+    124: def __init__(
+    133: def draw(
+143: def ridge_strip(
+163: def snowfall(
+176: def dust_devil(
+192: def draw_rover(
+209: class Scenery:
+    210: def __init__(
+    228: def draw(
+    243: def add_strip(
+    252: def _build_ocean(
+    438: def _build_desert(
+    567: def _build_mountains(
+    709: def _build_city(
+    861: def _build_arctic(
+    952: def _aurora(
+    984: def _build_orbit(
+    1058: def _build_winter(
+    1130: def _build_moon(
+    1227: def _build_mars(
+    1307: def _build_nebula(
+1396: _cache =
+1399: def get_scenery(
+
+=== side_view.py ===
+25: FRAME_Y0 =
+26: FRAME_Y1_FLIGHT =
+27: FRAME_Y1_GEAR =
+28: GROUND_Y =
+29: SS =
+36: def _mix(
+40: def _light(
+44: def _dark(
+52: MIG29UB =
+119: SU35 =
+171: SU57 =
+220: F22 =
+265: F35 =
+310: F15E =
+353: def _derive(
+360: MIG29 =
+368: F16 =
+405: MIG31 =
+446: F14 =
+484: RAFALE =
+523: TYPHOON =
+561: J20 =
+600: GRIPEN =
+638: SU34 =
+683: F117 =
+716: YF23 =
+757: SU30 =
+773: FA18E =
+815: TU160 =
+849: B2 =
+874: AC130 =
+915: B1B =
+948: A50 =
+986: TU95 =
+1022: B52 =
+1059: PROFILES =
+1089: MIG29_SCHEME =
+1101: def _clip_to(
+1109: def _star_points(
+1118: def build_side_plane(
+1268: def _draw_stab(
+1284: def _after_stab(
+1446: def _finish(
+1478: def _draw_gear(
+
+=== cinematic.py ===
+20: TAU =
+24: FRAME_COUNT =
+27: _BUCKETS =
+29: _fire_sets =
+30: _smoke_sets =
+31: _frames =
+32: _streaks =
+35: def _clamp(
+39: def _smoothstep(
+43: def _value_noise(
+84: _FIRE_STOPS =
+100: def _build_lut(
+117: _FIRE_LUTS =
+120: def _fire_maps(
+159: def _colorize_fire(
+171: def _smoke_maps(
+199: def _make_smoke_surfaces(
+221: def _textures(
+248: def _radial_ball(
+262: def _make_streak(
+284: def _make_puffs(
+355: def _build_frames(
+523: def _bucket_for_scale(
+531: def frames_for_scale(
+541: def ready(
+547: def prewarm(
+

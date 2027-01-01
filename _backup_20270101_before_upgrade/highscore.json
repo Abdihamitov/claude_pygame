@@ -1,0 +1,28 @@
+{
+  "best_score": 12086,
+  "last_score": 0,
+  "kind": "plane",
+  "plane": 9,
+  "difficulty": 1,
+  "total_score": 56611,
+  "runs": 24,
+  "bosses": 27,
+  "map_best": {
+    "ТИХИЙ ОКЕАН": 1938,
+    "САХАРА": 3132,
+    "АЛЬПЫ": 2558,
+    "МЕГАПОЛИС": 2591,
+    "АРКТИКА": 1275,
+    "ОРБИТА": 749
+  },
+  "weapon": 0,
+  "missile": 5,
+  "launch_mode": 1,
+  "music": true,
+  "sfx": true,
+  "fullscreen": true,
+  "music_vol": 0.55,
+  "sfx_vol": 0.65,
+  "gpu_particles": true,
+  "shake": true
+}

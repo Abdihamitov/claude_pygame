@@ -1,0 +1,337 @@
+﻿87: BASE_DIR = Path(__file__).resolve().parent
+88: SAVE_FILE = BASE_DIR / "highscore.json"
+91: FPS = 60
+92: MAX_LIVES = 3
+93: BOSS_START_SCORE = 500
+94: BOSS_RESPAWN_GAP = 600
+95: TAU = math.pi * 2
+100: MISSILE_SCANCODES = frozenset((27, 9))
+103: def is_missile_event(event):
+114: AUDIO = None
+117: def create_display(fullscreen=True):
+142: def set_fullscreen(current_screen, fullscreen):
+150: THEMES = [
+281: PLANES = [
+453: WEAPONS = [
+559: def weapon_for(index):
+563: BOSS_KINDS = [
+710: BOSS_ORDER = (0, 8, 4, 10, 1, 9, 5, 11, 2, 6, 7, 3)
+713: def boss_kind_for_map(map_index):
+725: DIFFICULTY_NAMES = {1: "ЛЁГКИЙ", 2: "НОРМАЛЬНЫЙ", 3: "СЛОЖНЫЙ"}
+732: def load_save():
+777: def write_save(data):
+792: def get_font(size, bold=False):
+812: def text_surf(text, size, color, bold=False):
+816: def draw_text(target, text, size, color, pos, anchor="center", bold=False, shadow=None):
+825: def with_alpha(surface, alpha):
+839: def clamp(value, lo, hi):
+843: def mix_color(c1, c2, t):
+852: def lighten(color, amount):
+856: def darken(color, amount):
+863: def glow_surface(color, radius):
+877: def draw_glow(target, color, center, radius, offset=(0, 0)):
+889: def draw_soft(target, color, center, radius, alpha):
+915: def prewarm_explosion_fx():
+930: def draw_panel(target, rect, fill=(10, 20, 38, 175), border=(255, 255, 255, 45),
+939: def draw_engine_flame(target, x, y, size, time_ms, direction=-1,
+963: SCENE_NOUNS = {
+986: SECTOR_CALLSIGNS = (
+993: THEME_MOODS = (
+1016: SPACE_MOODS = (
+1031: def _roman(number):
+1047: def build_generated_theme(index):
+1106: def get_theme(index):
+1121: def _trim_generated_cache(cache, current_index, keep=5):
+1131: BOSS_VARIANT_ACCENTS = (
+1135: BOSS_VARIANT_PATTERNS = ("mines", "drones", "storm", "laser", "swarm", "sweep")
+1136: BOSS_PATTERN_STYLE = {
+1144: BOSS_PATTERN_TITLE = {
+1154: def get_boss_config(map_index):
+1196: def _scene_ocean(sky, theme, rng):
+1245: def _scene_desert(sky, theme, rng):
+1282: def _scene_mountains(sky, theme, rng):
+1328: def _scene_city(sky, theme, rng):
+1364: def _scene_arctic(sky, theme, rng):
+1408: def _scene_orbit(sky, theme, rng):
+1445: def _scene_winter(sky, theme, rng):
+1520: def _scene_moon(sky, theme, rng):
+1580: def _scene_mars(sky, theme, rng):
+1640: def _scene_nebula(sky, theme, rng):
+1689: def build_sky(theme_index):
+1744: def build_scene(theme_index):
+1794: def build_weather_layer(theme_index):
+1862: def build_menu_background():
+1900: def get_vignette():
+1920: def get_space_star_layer():
+1944: def get_atmo_gradient():
+1957: def get_earth_limb():
+1986: def _star_shape(surf, center, radius, color):
+2000: def _build_plane_surface_legacy(spec, size=None):
+2021: def pts(points):
+2024: def poly(points, color):
+2027: def edge(points, color=dark, width=1.0):
+2031: def line(points, color, width=1.0):
+2035: def circle(color, center, radius, width=0):
+2041: def star(center, radius, color):
+2690: def build_plane_surface(spec, size=None):
+2722: def pts(points):
+2725: def poly(points, color):
+2728: def edge(points, color=dark, width=1.0):
+2732: def line(points, color, width=1.0):
+2736: def circle(color, center, radius, width=0):
+2742: def ellipse(color, center, rx, ry, width=0):
+2749: def star(center, radius, color):
+2758: def sym(points, sign):
+2761: def shrink(points, k=0.78):
+2767: def planform(points, sign, fill):
+2787: def roundel(kind, sign, pos, radius):
+3013: def build_enemy_plane_surface(colors=None, jet_style="su35"):
+3060: def build_space_bomber_surface():
+3066: def pts(points):
+3069: def poly(points, color):
+3072: def line(points, color, width=1):
+3075: def circle(color, center, radius, width=0):
+3165: def build_missile_surface():
+3188: def build_rocket_surface(color):
+3216: def build_boss_surface(kind):
+3965: DROP_COLORS = {
+3975: DROP_LABELS = {
+3987: def get_drop_icon(kind):
+4081: def get_cloud_base():
+4093: def load_image(name):
+4108: class Cloud:
+4109: def __init__(self, theme_index, initial=False):
+4133: def update(self, dt, drift=0.0):
+4139: def draw(self, screen, ox=0, oy=0):
+4147: SPARK_COLORS = [
+4156: class Particle:
+4160: def __init__(self, x, y, vx, vy, life, color, size,
+4177: def dead(self):
+4180: def update(self, dt):
+4190: def draw(self, screen, ox=0, oy=0):
+4247: class Shockwave:
+4251: def __init__(self, pos, max_radius=70, duration=360, color=(255, 235, 170),
+4263: def dead(self):
+4266: def update(self, dt):
+4269: def draw(self, screen, ox=0, oy=0):
+4295: class Explosion:
+4298: def __init__(self, pos, scale=1.0):
+4306: def dead(self):
+4309: def update(self, dt):
+4312: def draw(self, screen, ox=0, oy=0, quality=1.0):
+4339: class FloatingText:
+4342: def __init__(self, pos, text, color, size=20, duration=950):
+4351: def dead(self):
+4354: def update(self, dt):
+4358: def draw(self, screen, ox=0, oy=0):
+4372: class Player:
+4373: def __init__(self, spec):
+4387: def hitbox(self):
+4390: def local_point(self, key):
+4398: def update(self, keys, dt):
+4428: def draw(self, screen, ox, oy, time_ms, shield=False, double=False,
+4492: class Wingman:
+4495: def __init__(self, spec, level=1):
+4509: def upgrade(self):
+4514: def hit(self):
+4523: def update(self, dt, game):
+4549: def draw(self, screen, ox, oy, time_ms):
+4571: class Bullet:
+4572: def __init__(self, pos, color=(255, 240, 130), speed=15.0, damage=1,
+4599: def update(self, dt, game):
+4615: def draw(self, screen, ox, oy, time_ms):
+4666: class EnemyShot:
+4667: def __init__(self, pos, angle, speed, color, radius=7, trail=True, homing=0.0,
+4684: def update(self, dt, game):
+4730: def draw(self, screen, ox, oy, time_ms):
+4793: class HomingMissile:
+4799: def __init__(self, pos, angle, color=(255, 150, 70), max_speed=6.4,
+4819: def vx(self):
+4823: def vy(self):
+4826: def hit(self, damage=1):
+4830: def _launch_burst(self, game):
+4849: def update(self, dt, game):
+4907: def draw(self, screen, ox, oy, time_ms):
+4933: class PlayerMissile:
+4936: def __init__(self, pos, target=None, color=(255, 214, 100), damage=12,
+4954: def _target_alive(self, game):
+4962: def _acquire_target(self, game):
+4979: def update(self, dt, game):
+5045: def draw(self, screen, ox, oy, time_ms):
+5091: def threat_skill(level, depth):
+5096: def enemy_side_art(key, colors, jet_style, width):
+5114: def enemy_rotated(art, left, deg):
+5126: def draw_jet_flame(target, x, y, angle, size, time_ms,
+5147: class Missile:
+5153: def __init__(self, level, map_index):
+5170: def _image(self):
+5179: def update(self, dt, game):
+5221: def draw(self, screen, ox, oy, time_ms):
+5231: class Fighter:
+5459: def __init__(self, level, map_index, leader=None, slot=(0, 0)):
+5527: def hit(self, damage):
+5532: def facing_left(self):
+5535: def pitch(self):
+5540: def _heading_from_pitch(self, p, left):
+5543: def _sprite(self):
+5550: def nose_point(self):
+5555: def nozzle_point(self, left, q):
+5563: def _track_player(self, game, f):
+5574: def _threatened(self, game):
+5585: def update(self, dt, game):
+5751: def _volley(self, game, to_player):
+5769: def draw(self, screen, ox, oy, time_ms):
+5804: class SpaceBomber:
+5810: def __init__(self, level, map_index):
+5833: def hit(self, damage):
+5840: def update(self, dt, game):
+5888: def draw(self, screen, ox, oy, time_ms):
+5925: def build_asteroid_surface(size, seed):
+5965: class Asteroid:
+5968: def __init__(self, level, map_index):
+5983: def hit(self, damage):
+5989: def update(self, dt, game):
+6008: def draw(self, screen, ox, oy, time_ms):
+6016: def build_kamikaze_surface():
+6041: def build_shield_drone_surface():
+6066: def build_boss_mine_surface():
+6084: class Kamikaze:
+6089: def __init__(self, level, map_index):
+6107: def _image(self):
+6110: def hit(self, damage):
+6117: def on_death(self, game):
+6126: def update(self, dt, game):
+6151: def draw(self, screen, ox, oy, time_ms):
+6176: class ShieldDrone:
+6181: def __init__(self, level, map_index):
+6201: def hit(self, damage):
+6214: def update(self, dt, game):
+6240: def draw(self, screen, ox, oy, time_ms):
+6283: class StealthFighter:
+6295: def __init__(self, level, map_index):
+6341: def hit(self, damage):
+6353: def _set_visible(self, visible, game):
+6387: def update(self, dt, game):
+6433: def draw(self, screen, ox, oy, time_ms):
+6485: class ShrinkingFighter:
+6497: def __init__(self, level, map_index):
+6540: def _set_state(self, state, game):
+6606: def hit(self, damage):
+6613: def update(self, dt, game):
+6675: def draw(self, screen, ox, oy, time_ms):
+6738: class BossMine:
+6743: def __init__(self, level, map_index, pos=None):
+6759: def hit(self, damage):
+6766: def burst(self, game):
+6775: def on_death(self, game):
+6778: def update(self, dt, game):
+6792: def draw(self, screen, ox, oy, time_ms):
+6808: def _solid_mask(size):
+6819: BOSS_STYLE = {
+6823: BOSS_HEAVY = {0, 1, 2, 4, 7, 8, 9}          # тяжёлые: медленные и плавные
+6824: BOSS_SKIN = {
+6853: def build_boss_side(kind, scale=1.0, accent=None):
+6869: def mirror(p):
+6885: class Boss:
+6886: def __init__(self, kind, max_hp, level, map_index, boss_level=None,
+6944: def dead(self):
+6947: def set_phase(self, phase):
+6954: def hit(self, damage=1):
+6958: def collides_rect(self, rect):
+6967: def _frame(self, deg):
+6981: def local(self, p):
+6990: def _pick_waypoint(self, game_player_y=None):
+7010: def update(self, dt, time_ms, player_y=None):
+7089: def draw(self, screen, ox, oy, time_ms):
+7170: class Drop:
+7171: def __init__(self, theme_index, kind=None, pos=None):
+7188: def color(self):
+7191: def update(self, dt):
+7199: def draw(self, screen, ox, oy, time_ms):
+7221: class Game:
+7222: def __init__(self, plane_index, level, screen=None, save_data=None,
+7241: def reset(self):
+7338: def theme_index(self):
+7341: def player_alive(self):
+7344: def add_particle(self, x, y, vx, vy, life, color, size,
+7356: def track_frame_cost(self, ms):
+7368: def add_shake(self, amount):
+7371: def set_flash(self, color, alpha):
+7375: def add_score(self, points):
+7380: def register_kill(self, base_points, pos=None):
+7409: def spawn_enemy_shot(self, pos, angle, speed, color, radius=7, trail=True,
+7425: def enemy_cap(self):
+7428: def spawn_enemy(self):
+7470: def spawn_wingmen(self, leader, depth):
+7484: def place_enemy(self, enemy, pos):
+7490: def spawn_drop(self, kind=None, pos=None):
+7493: def record_map_progress(self):
+7500: def commit_run_stats(self):
+7516: def spawn_cloud(self):
+7522: def enemy_interval(self):
+7531: def spawn_explosion(self, pos, scale=1.0, shake=True, secondary=False):
+7673: def spawn_shield_burst(self, pos):
+7692: def start_boss_warning(self):
+7707: def current_boss_level(self):
+7710: def boss_tier_name(self):
+7720: def spawn_boss(self):
+7735: def launch_boss_missiles(self, boss, count, color):
+7766: def drop_boss_bombs(self, boss, count):
+7780: def boss_attack(self):
+8067: def enter_phase_two(self):
+8084: def defeat_boss(self):
+8119: def advance_map(self):
+8160: def player_hit(self):
+8198: def player_die(self):
+8224: def collect_drop(self, drop):
+8284: def bomb_strike(self):
+8318: def shoot(self):
+8384: def _missile_targets(self, count):
+8402: def _missile_feedback(self, text, color):
+8414: def fire_player_missiles(self):
+8474: def update_player_trail(self, dt):
+8524: def draw_weather(self, screen):
+8548: def update_altitude(self, dt, keys):
+8599: def draw_atmosphere(self, screen):
+8628: def draw_scene(self, screen):
+8638: def update(self, dt):
+8768: def update_effects(self, dt):
+8810: def damage_enemy(self, enemy, damage):
+8825: def splash_damage(self, pos, radius, damage, exclude=None):
+8856: def handle_collisions(self):
+9115: def update_speed_streaks(self, dt):
+9126: def draw_speed_streaks(self, screen, ox, oy):
+9142: def draw_sun_flare(self, screen):
+9163: def draw(self):
+9292: def draw_meter(self, screen, rect, ratio, color, back=(24, 32, 48)):
+9306: def draw_hud(self, screen):
+9564: def draw_boss_warning(self, screen):
+9602: def draw_victory(self, screen):
+9617: def draw_game_over(self, screen):
+9638: def draw_pause(self, screen):
+9651: def toggle_fullscreen(self):
+9659: def cycle_weapon(self, step=1):
+9672: def run(self, max_frames=None):
+9777: class MainMenu:
+9780: def __init__(self, screen, save_data, audio=None):
+9849: def save_settings(self):
+9859: def click(self):
+9863: def toggle_music(self):
+9874: def toggle_sfx(self):
+9884: def toggle_fullscreen(self):
+9890: def cycle_plane(self, step):
+9894: def cycle_weapon(self, step):
+9898: def cycle_launch(self):
+9906: def _button(self, surface, rect, label, base_color, hover_color, mouse,
+9929: def _arrow(self, surface, rect, direction, mouse):
+9941: def _pill(self, surface, rect, label, selected, mouse, color, size=15):
+9959: def _toggle(self, surface, rect, label, enabled, mouse, key_hint=""):
+9975: def _meter(self, surface, rect, ratio, color):
+9991: def _interactive_rects(self):
+10006: def draw(self):
+10042: def draw_hangar(self, screen, mouse):
+10126: def draw_mission(self, screen, mouse):
+10231: def draw_stats(self):
+10291: def _start(self):
+10299: def run(self):
+10431: def main():
